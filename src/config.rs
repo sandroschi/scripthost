@@ -24,6 +24,8 @@ pub struct Config {
     #[serde(default)]
     pub ftp: FtpConfig,
     #[serde(default)]
+    pub cred: CredConfig,
+    #[serde(default)]
     pub is_service: bool,
 
     #[serde(default)]
@@ -37,6 +39,12 @@ pub struct LogConfig {
     pub log: LogLevel,
     #[serde(default)]
     pub max_files: usize,
+}
+
+#[derive(Debug, Deserialize,Default, Clone)]
+pub struct CredConfig {
+    #[serde(default)]
+    pub path: PathBuf,  // for linux only
 }
 
 #[derive(Debug, Deserialize, Clone)]

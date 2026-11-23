@@ -91,17 +91,17 @@ pub fn register(lua: &Lua, dir: PathBuf) -> Result<()> {
     let cred: Table = lua.create_table()?;
 
     let d = dir.clone();
-    cred.set("cred_get", lua.create_function(move |_, (s, u): (String, String)| {
+    cred.set("get", lua.create_function(move |_, (s, u): (String, String)| {
         backend::get(&d, &s, &u)
     })?)?;
 
     let d = dir.clone();
-    cred.set("cred_set", lua.create_function(move |_, (s, u, p): (String, String, String)| {
+    cred.set("set", lua.create_function(move |_, (s, u, p): (String, String, String)| {
         backend::set(&d, &s, &u, &p)
     })?)?;
 
     let d = dir;
-    cred.set("cred_delete", lua.create_function(move |_, (s, u): (String, String)| {
+    cred.set("delete", lua.create_function(move |_, (s, u): (String, String)| {
         backend::delete(&d, &s, &u)
     })?)?;
 

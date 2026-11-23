@@ -14,6 +14,8 @@ mod help;
 mod ftp_lua;
 mod log_lua;
 mod cred_lua;
+mod fs_lua;
+mod time_lua;
 
 #[cfg(target_os = "linux")]
 use service_linux::svc;
