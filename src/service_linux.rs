@@ -1,11 +1,8 @@
 pub mod svc {
-    use super::*;
     use std::{fs, path::Path, process::Command};
     use std::io::ErrorKind;
     use std::sync::Arc;
     use std::sync::atomic::AtomicBool;
-
-    //const NAME: &str = "BatchReportS";
 
     // Wird mit --service (oder einfach ohne Argument) aufgerufen
     pub fn run() -> std::io::Result<()> {

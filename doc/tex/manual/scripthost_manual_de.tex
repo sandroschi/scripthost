@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\newcommand{\doctitle}{Scripthost Bedienungsanleitung}
+\title{\doctitle}
+
+% ========================================================================================
+% Language and Font
+\usepackage[ngerman]{babel}	% deutsche Standards, Silbentrennung
+\usepackage{fontspec}
+\setmainfont{Arial}
+%\setmainfont[AutoFakeSlant=0.15]{ABBvoice}	% Für Ubuntu müssen die ttf-Dateien unter /usr/local/share/fonts liegen und fc-cache -f -v ausgeführt worden sein.
+%\renewcommand{\emph}[1]{\textsl{#1}}
+
+% Zusätzliche Silbentrennungen
+%\babelhyphenation[german]{Be-rech-ti-gung}
+
+% ========================================================================================
+% Linkfarbe
+% Die folgende Zeile ist ein workaround... wobei ich nicht verstanden habe warum es ohne nicht geht
+\let\pdfcreationdate=\creationdate
+\usepackage[a-1b]{pdfx}
+
+% ========================================================================================
+% Paragraph indentation auf 0. Trotzdem kann man noch mit \ident den üblichen Einschub machen.
+\newlength\tindent
+\setlength{\tindent}{\parindent}
+\setlength{\parindent}{0pt}
+\renewcommand{\indent}{\hspace*{\tindent}}
+
+%\setlength{\parskip}{0.5em} % Abstand zwischen Absätzen
+\usepackage{parskip} % Macht den Abstand zwischen Absätzen automatisch, abhängig von der Schriftgröße. Sieht meistens besser aus als eine fixe Länge
+
+% ========================================================================================
+% Seitenlayout
+\usepackage[a4paper,
+top=2.5cm, % space above text
+%includehead,% header height included in textheight
+%includefoot, % footer height included in textheight
+nomarginpar,% schrumpft den Platz für die Randnotizen auf 0 pt
+left=2cm,
+right=2cm,
+bottom=2cm,
+headheight=4cm, % unterdrückt Warning von Fancy Header
+headsep=1em
+]{geometry}
+
+\hfuzz=10pt % Unterdrückt overfull hbox Fehler bis 10pt
+\hbadness=10000 % Unterdrück underfull hbox Warnungen gänzlich
+
+
+
+% ========================================================================================
+% Header und Footer
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+%\renewcommand{\headrulewidth}{0pt} % Entfernt Linie unter dem Header
+\fancyhf{}
+\fancyhead[L]{\doctitle\\ \rightmark}
+\fancyhead[R]{Version 0.1\\}
+\fancyfoot[R]{Seite \thepage/\pageref*{LastPage}}
+
+% Title page header and footer
+\fancypagestyle{plain}{%
+	\fancyhf{}                    % alles leeren
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+% ========================================================================================
+% Tabellenformatierung
+% Workaround für tabularray
+\selectcolormodel{natural}
+\usepackage{ninecolors}
+\selectcolormodel{rgb}
+% Workaround für tabularray Ende
+\usepackage{tabularray} 
+\usepackage{multirow}
+\usepackage{nicematrix}
+
+\NewTblrTheme{normal}{
+	%  \DefTblrTemplate{foot}{empty}{}
+	%  \SetTblrTemplate{foot}{empty}
+	\DefTblrTemplate{head}{empty}{}
+	\SetTblrTemplate{head}{empty}
+}
+
+\AtBeginEnvironment{longtblr}{\needspace{6\baselineskip}}
+
+% German Translation for "Continued on next page" and "Continued from previous page"
+\DefTblrTemplate{contfoot-text}{default}{Fortsetzung auf der nächsten Seite}
+\DefTblrTemplate{conthead-text}{default}{ - Fortsetzung}
+\SetTblrTemplate{contfoot-text}{default}
+\SetTblrTemplate{conthead-text}{default}
+
+\SetTblrOuter[longtblr]{presep=0.5em, postsep=0.0em} % Abstand vor und nach einer Tabelle
+
+
+% ========================================================================================
+% Code Listings
+\usepackage{listings}
+\usepackage{color}
+
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\definecolor{custombrown}{rgb}{0.35,0.18,0}%{0.45,0.37,0}
+
+\lstset{frame=tb,
+	language={[5.3]Lua},
+%	aboveskip=1mm,
+%	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	basicstyle={\small\ttfamily},
+	numbers=left,
+	%numbers=none,
+	numberstyle=\tiny\color{gray},
+	keywordstyle=\color{blue},
+	commentstyle=\color{dkgreen},
+	stringstyle=\color{custombrown}, %\color{mauve},
+	breaklines=true,
+	%breakatwhitespace=true,
+	morekeywords={time,fs,odbc,ftp},
+	frame=single,
+	tabsize=3
+}
+
+\lstdefinelanguage{toml}{language=[5.3]Lua, morecomment=[l]\#}
+
+% ========================================================================================
+% Sonstiges nützliches
+\usepackage{blindtext}	% another mock text implementation
+\usepackage{amsmath} % für \nobreakdash
+\usepackage{needspace} % Damit kann man sicherstellen, dass an dieser Stelle z.B. 10 Zeilen Platz ist: \needspace{10\baselineskip}
+\usepackage[normalem]{ulem} % Unterstreichen mit uline (Zeilenumbruch funktioniert)
+
+
+% Ein schwacher filbreak.
+\newcommand\weakfilbreak{\vskip 0pt plus 2cm\penalty-500\vskip 0pt plus -2cm}
+\newcommand{\sectionbreak}{\weakfilbreak}
+
+\newcommand\medfilbreak{\vskip 0pt plus 5cm\penalty-5000\vskip 0pt plus -5cm}
+
+% Ein starker filbreak.
+\newcommand\strongfilbreak{\vskip 0pt plus 8cm\penalty-9000\vskip 0pt plus -8cm}
+
+% Überschrift
+%\renewcommand{\section}[1]{\vspace{1em}\strongfilbreak\Needspace{10\baselineskip}{\Large\bfseries #1}\par}
+%\renewcommand{\subsection}[1]{\vspace{1em}\medfilbreak\Needspace{7\baselineskip}{\large\bfseries #1}\par}
+
+
+% ========================================================================================
+% Farben
+\definecolor{akzentgrau}{RGB}{192,192,192}
+
+% ========================================================================================
+\begin{document}
+\maketitle\newpage
+\tableofcontents\newpage
+
+\section{Allgemein}
+Das Programm stellt einen Lua Interpreter bereit, der darüber hinaus verschiedene Funktionen betriebssystemunabhängig für Lua anbietet. Die folgenden Funktionen werden angeboten.
+\begin{itemize}
+\item ODBC Client
+\item FTP Client
+\item Credential Management
+\item Logging
+\item Service Registrierung
+\item Zeitkonvertierungen
+\item Dateisystemfunktionen
+\end{itemize}
+Sie sind als globale Lua Tabellen registriert.
+
+\section{Bedienung}
+Das Programm kann entweder manuell im Usermode gestartet werden oder als Service registriert werden. Die eigentliche Funktion ist abhängig vom eingespeisten Lua Script. Welches Lua-Script ausgeführt wird, wird über die Konfigurationsdatei festgelegt.
+
+\subsection{Konfigurationsdatei}
+Das Programm braucht eine \emph{config.toml} neben sich, in der mindestens das \emph{script}-Attribut gesetzt ist. Im Folgenden ist beispielhaft die Struktur mit möglichen Attributen dargestellt.
+
+\begin{lstlisting}[language=toml]
+# Pfad zu der Lua-Datei, die ausgeführt werden soll
+script = "path/to/script.lua"
+
+[log]
+# Ordner in den Log-Dateien geschrieben werden
+path = "path/to/log_directory"
+# Log-Level des Lua-Scripts. Mögliche Werte: trace,debug,info,warn,error. Default ist info
+log = info
+# Es wird in die Datei scripthost.log geloggt. Wenn sie 10MB groß ist, wird sie gepackt und
+# eine neue Datei angefangen. Es werden maximal so viele gepackte Dateien aufbewahrt. 
+# Ältere werden gelöscht.
+max_files = 30
+
+[service]
+# Name des zu registrierenden Services. Keine Leerzeichen benutzen.
+name = "MyService"
+# Pause, die nach Ausführung des Scripts gewartet wird, 
+# bevor das Script erneut ausgeführt wird.
+pause = 1m30s
+
+[odbc]
+# Log-Level der internen ODBC Schnittstelle. 
+# Mögliche Werte: trace,debug,info,warn,error. Default ist info
+log = info
+
+[ftp]
+# Log-Level der internen FTP Schnittstelle. 
+# Mögliche Werte: trace,debug,info,warn,error. Default ist info
+log = info
+
+[cred]
+# Pfad zum Credential Store. Wird nur in Linux benutzt!
+path = "/path/to/credential_store"
+\end{lstlisting}
+
+
+\section{Lua Erweiterung}
+Im Lua Script können verschiedene Funktionen aufgerufen werden, die der Scripthost global registriert hat. Diese sind in den folgenden Kapiteln beschrieben.
+
+Mit der Funktion \emph{run} kann ein Prozess gestartet werden, auf desses Ende gewartet wird. Das Ergebnis kann in den Properties \emph{code}, \emph{success}, \emph{stdout} und \emph{stderr} ausgewertet werden.
+\begin{lstlisting}
+run(path)
+
+-- Beispiel:
+local result = run("/pfad/zu/einer/exe")
+log.trace(result.code) -- numerischer status code: 0
+log.trace(result.success) -- erfolgreich: true
+log.trace(result.stdout) -- Standardausgabe: ""
+log.trace(result.stderr) -- Standardfehlerausgabe: ""
+\end{lstlisting}
+
+
+\subsection{Zeit}
+
+\subsubsection{Konvertieren}
+Mit der Funktion \emph{convert} können beliebige Zeitstempel-Formate umgerechnet werden. Optional kann von UTC in Lokalzeit umgesetzt werden --- dabei wird die Systemzeitzone verwendet.
+\begin{lstlisting}
+time.convert(timestamp, from_format, to_format, to_local)
+
+-- Beispiele:
+time.convert("2026-11-10 14:30:00", "%Y-%m-%d %H:%M:%S", "%d.%m.%Y %H:%M") 
+	--> "10.11.2026 14:30"
+time.convert("1794321000", "%s", "%d.%m.%Y %H:%M") 
+	--> "10.11.2026 14:30"
+time.convert("2026-07-01T12:00:00+0000", "%Y-%m-%dT%H:%M:%S%z", "%d.%m.%Y %H:%M", true) 
+	--> Sommerzeit in Deutschland: "01.07.2026 14:00"
+time.convert("1794321000.123456", "%s%.f", "%Y-%m-%d %H:%M:%S%.6f") 
+	--> "10.11.2026 14:30:00.123456"
+\end{lstlisting}
+
+\subsubsection{Aktuelle Zeit}
+Die Funktion \emph{now} gibt die aktuelle Zeit als UTC Unixtimestamp in Mikrosekunden zurück. Die Formatspezifierung entspricht \%s\%.f.
+\begin{lstlisting}
+time.now()
+
+-- Beispiel:
+local now = time.now() --> "1794321435123456"
+\end{lstlisting}
+
+
+\subsection{Dateisystem}
+Über die globale Tabelle \emph{fs} werden mehrere Funktionen für das Dateisystem bereitgestellt, die im Folgenden näher beschrieben sind.
+\subsubsection{Ordner erstellen}
+Mit der Funktion \emph{ensure\_dir} wird sichergestellt, dass ein Ordner existiert. Wenn er nicht existiert, wird er erstellt.
+\begin{lstlisting}
+fs.ensure_dir(path)
+
+-- Beispiel:
+fs.ensure_dir("/pfad/zu/einem/ordner")
+\end{lstlisting}
+
+\subsubsection{Ordner kopieren}
+Mit der Funktion \emph{copy\_dir} wird ein Ordner kopiert.
+\begin{lstlisting}
+fs.copy_dir(source_path, destination_path)
+
+-- Beispiel:
+fs.copy_dir("/pfad/zu/einem/ordner", "/pfad/zu/einem/neuen_ordner")
+\end{lstlisting}
+
+\subsubsection{Ordner verschieben}
+Mit der Funktion \emph{move\_dir} wird ein Ordner verschoben beziehungsweise umbenannt.
+\begin{lstlisting}
+fs.move_dir(source_path, destination_path)
+
+-- Beispiel:
+fs.move_dir("/pfad/zu/einem/ordner", "/pfad/zu/einem/neuen_ordner")
+\end{lstlisting}
+
+\subsubsection{Ordner löschen}
+Löscht den angegebenen Ordner und eventuell enthaltenen Inhalt
+\begin{lstlisting}
+fs.remove_dir(path)
+
+-- Beispiel:
+fs.remove_dir("/pfad/zu/einem/ordner")
+\end{lstlisting}
+
+\subsubsection{Unterordner auflisten}
+Die Funktion \emph{list\_dirs} gibt eine Tabelle zurück, die alle Ordnernamen enthält, die in dem gegebenen Ordner als Unterordner existieren. Die Einträge in der Tabelle haben ein \emph{name} und ein \emph{full\_path} Feld.
+\begin{lstlisting}
+fs.list_dirs(path)
+
+-- Beispiel:
+local subfolders = fs.list_dirs("/pfad/zu/einem/ordner")
+for _, subfolder in ipairs(subfolders) do
+	log.debug("Unterordnername: " .. subfolder.name)
+	log.debug("Unterordnerpfad: " .. subfolder.full_path)
+end
+\end{lstlisting}
+
+\subsubsection{Datei kopieren}
+Mit der Funktion \emph{copy\_file} wird eine Datei kopiert.
+\begin{lstlisting}
+fs.copy_file(source_path, destination_path)
+
+-- Beispiel:
+fs.copy_dir("/pfad/zu/einer/datei", "/pfad/zu/einer/neuen_datei")
+\end{lstlisting}
+
+\subsubsection{Datei löschen}
+Löscht die angegebene Datei
+\begin{lstlisting}
+fs.remove_file(path)
+
+-- Beispiel:
+fs.remove_file("/pfad/zu/einer/datei)
+\end{lstlisting}
+
+\subsubsection{Dateien auflisten}
+Die Funktion \emph{list\_files} gibt eine Tabelle zurück, die alle Dateinamen enthält, die in dem gegebenen Ordner als Dateien existieren. Die Einträge in der Tabelle haben ein \emph{name} und ein \emph{full\_path} Feld.
+\begin{lstlisting}
+fs.list_files(path)
+
+-- Beispiel:
+local files = fs.list_files("/pfad/zu/einem/ordner")
+for _, file in ipairs(files) do
+	log.debug("Dateiname: " .. file.name)
+	log.debug("Dateipfad: " .. file.full_path)
+end
+\end{lstlisting}
+
+\subsubsection{Pfade zusammensetzen}
+Die Funktion \emph{path\_join} konkateniert Pfadelemente betriebssystemunabhängig. Dazu können beliebig viele Pfadelemente übergeben werden.
+\begin{lstlisting}
+fs.path_join(path, directory1, ...)
+
+-- Beispiel:
+local path = fs.path_join("/pfad/zu/einem/ordner", "unterordner1", "unterunterordner1")
+-- Rückgabe in Linux: 
+-- "/pfad/zu/einem/ordner/unterordner1/unterunterordner1"
+\end{lstlisting}
+
+\subsubsection{Pfad der Executable}
+Die Funktion \emph{exe\_dir} gibt den Ordnerpfad zurück in der die Executable liegt.
+\begin{lstlisting}
+fs.exe_dir(path)
+
+-- Beispiel:
+local dir = fs.exe_dir() --> "/pfad/in/dem/die/exe/liegt"
+\end{lstlisting}
+
+\subsubsection{Packen}
+Die Funktion \emph{zip} packt eine Datei oder einen Ordner in ein Zip-Archiv.
+\begin{lstlisting}
+fs.zip(path)
+
+-- Beispiele:
+fs.zip("/pfad/zu/einem/ordner")
+fs.zip("/pfad/zu/einer/datei.txt")
+\end{lstlisting}
+
+\subsection{Logging}
+Unter der globalen Tabelle \emph{log} werden Funktionen bereitgestellt um in die Logdatei zu schreiben, die in \emph{config.toml} definiert ist. Es gibt die fünf Loglevel, diese sind in aufsteigender Reihenfolge:
+\begin{itemize}
+	\item trace
+	\item debug
+	\item info
+	\item warn
+	\item error
+\end{itemize}
+
+\subsubsection{trace}
+Schreibt einen Log mit dem Level trace. Das Log-Level in der \emph{config.toml} muss auf \emph{trace} gestellt sein, damit eine Ausgabe erfolgt.
+\begin{lstlisting}
+	log.trace(msg)
+	
+	-- Beispiel:
+	log.trace("Funktion gestartet")
+\end{lstlisting}
+
+\subsubsection{debug}
+Schreibt einen Log mit dem Level \emph{debug}. Das Log-Level in der \emph{config.toml} muss auf \emph{trace} oder \emph{debug} gestellt sein, damit eine Ausgabe erfolgt.
+\begin{lstlisting}
+	log.debug(msg)
+	
+	-- Beispiel:
+	log.debug("Variable a:" .. a)
+\end{lstlisting}
+
+\subsubsection{info}
+Schreibt einen Log mit dem Level \emph{info}. Das Log-Level in der \emph{config.toml} muss auf \emph{trace}, \emph{debug} oder \emph{info} gestellt sein, damit eine Ausgabe erfolgt.
+\begin{lstlisting}
+	log.info(msg)
+	
+	-- Beispiel:
+	log.info("Aufgabe erfolgreich beendet")
+\end{lstlisting}
+
+\subsubsection{warn}
+Schreibt einen Log mit dem Level \emph{warn}. Das Log-Level in der \emph{config.toml} muss auf \emph{trace}, \emph{debug}, \emph{info} oder \emph{warn} gestellt sein, damit eine Ausgabe erfolgt.
+\begin{lstlisting}
+	log.warn(msg)
+	
+	-- Beispiel:
+	log.warn("Keine Datei gefunden")
+\end{lstlisting}
+
+\subsubsection{error}
+Schreibt einen Log mit dem Level \emph{error}. Die Ausgabe erfolgt unabhängig von der Log-Level Einstellung in der \emph{config.toml}.
+\begin{lstlisting}
+	log.error(msg)
+	
+	-- Beispiel:
+	log.error("Keine Schreibberechtigung")
+\end{lstlisting}
+
+
+\subsection{Credential Verwaltung}
+Unter der globalen Tabelle \emph{cred} werden Funktionen bereitgestellt um Anmeldeinformationen sicher zu speichern und aus zu lesen. Unter Windows wird dafür der Windows Credential Store verwendet. Unter Linux wird die systemd Credential Funktion genutzt. Aus Anwendersicht ist das Handling in Lua gleich. Lediglich in der \emph{config.toml} muss in Linux ein Pfad angegeben werden.
+
+Die Credentials werden über einen Servicenamen angesprochen. Dies ist ein frei wählbarer Name, in dem man Sonderzeichen und Leerzeichen vermeiden sollte.
+\subsubsection{Schreiben}
+Mit der Funktion können Anmeldeinformationen gespeichert werden.
+\begin{lstlisting}
+cred.set(service_name, user_name, password)
+
+-- Beispiele:
+cred.set("exampleName", "MaxMustermann", "1234")
+\end{lstlisting}
+
+\subsubsection{Lesen}
+Mit der Funktion \emph{cred.get} kann das Passwort für eine Service-User-Kombination gelesen werden.
+\begin{lstlisting}
+cred.get(service_name, user_name)
+
+-- Beispiele:
+local password = cred.get("exampleName", "MaxMustermann") --> " 1234"
+\end{lstlisting}
+
+\subsubsection{Löschen}
+Mit der Funktion \emph{cred.delete} können gespeicherte Anmeldeinformationen gelöscht werden.
+\begin{lstlisting}
+	cred.delete(service_name, user_name)
+	
+	-- Beispiele:
+	cred.delete("exampleName", "MaxMustermann")
+\end{lstlisting}
+
+
+\subsection{ODBC}
+Unter der globalen Tabelle \emph{odbc} wird eine Funktion bereitgestellt um über ODBC einen Datenspeicher anzusprechen. In der \emph{config.toml} kann das Log-Level der intern genutzten Bibliothek verändert werden. 
+\subsubsection{Verbindungsaufbau}
+Der Aufruf der Funktion \emph{odbc.connect} stellt im Erfolgsfall ein Verbindungsobjekt bereit, über das mit einem Datenspeicher kommuniziert werden kann.
+\begin{lstlisting}
+odbc.connect(connection_string)
+
+-- Beispiele:
+local conn = odbc.connect(
+	"Driver={VtrinLib ODBC Driver};" ..
+	"UID=_batch_report_s;" ..
+	"CF=8;" ..
+	"config={{TableSettings : [{ColumnNameStyle:3}}]}}};" ..
+	"Location=wss://127.0.0.1/history;"
+)
+\end{lstlisting}
+
+\subsubsection{Abfrage}
+Auf eine geöffnete Verbindung können Anfragen ausgeführt werden.
+\begin{lstlisting}
+conn:query(query_string)
+
+-- Beispiele:
+local conn = odbc.connect("...")
+local sql = "SELECT TOP 10 * FROM OpcEvent"
+
+for _, row in ipairs(conn:query(sql)) do
+	if row.EventTime_UTC ~= nil and row.Message ~= nil then
+		log.trace(row.EventTime_UTC .. ": " .. row.Message)
+	end
+end
+\end{lstlisting}
+
+\subsubsection{Verbindungsabbau}
+Eine geöffnete Verbindung wird automatisch geschlossen wenn das Verbindungsobjekt aus dem Scope läuft und der Lua Garbage Collector entscheidet die Ressourcen frei zu geben. Die Methode \emph{close} sollte verwendet werden um die Verbindung bewusst zu schließen.
+\begin{lstlisting}
+conn:query(query_string)
+
+-- Beispiele:
+local conn = odbc.connect("...")
+local sql = "SELECT TOP 10 (EventTime_UTC,Message) FROM OpcEvent"
+
+for _, row in ipairs(conn:query(sql)) do
+	-- ...
+end
+
+conn:close()
+\end{lstlisting}
+
+
+\subsection{FTP}
+Unter der globalen Tabelle \emph{ftp} wird eine Funktion bereitgestellt um eine Verbindung zu einem FTP-Server herzustellen. In der \emph{config.toml} kann das Log-Level der intern genutzten Bibliothek verändert werden. 
+
+\subsubsection{Verbindungsaufbau}
+Mit der Funktion \emph{ftp.connect} kann eine Verbindung zu einem FTP-Server aufgebaut werden. Im Erfolgsfall liefert die Funktion ein Objekt zurück, über das mit weiteren Methoden mit dem FTP-Server interagiert werden kann.
+\begin{lstlisting}
+ftp.connect(address, user, password)
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+\end{lstlisting}
+
+\subsubsection{Verzeichnis wechseln}
+Mit der Funktion \emph{cwd} kann das aktuelle Arbeitsverzeichnis auf dem Server gewechselt werden.
+\begin{lstlisting}
+conn:cwd(address, user, password)
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+conn:cwd("directory1") -- in "directory1" wechseln
+conn:cwd("..") -- Eine Ebene nach oben wechseln
+\end{lstlisting}
+
+\subsubsection{Inhalt auflisten}
+Mit der Funktion \emph{list} kann der Inhalt eines Ordners aufgelistet werden. Die Ausgabe ist vom Server abhängig und erinnert häufig an das was \emph{ls -l} in Unix liefert.
+\begin{lstlisting}
+conn:list(directory) -- mit Pfadangabe
+conn:list() -- ohne Pfad
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+for _, entry in ipairs(conn:list("directory1")) do
+	log.debug(entry)
+end
+\end{lstlisting}
+
+\subsubsection{Datei lesen}
+Mit der Funktion \emph{get} kann eine Datei gelesen werden. Der Inhalt der Datei wird Lua als String zurückgegeben.
+\begin{lstlisting}
+conn:get(file_name)
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+local file_content = conn:get("file1")
+log.debug("Der Inhalt der Datei file1: " .. file_content)
+\end{lstlisting}
+
+\subsubsection{Datei schreiben}
+Mit der Funktion \emph{put} kann eine Datei geschrieben werden. Den Inhalt der Datei übergibt Lua als String.
+\begin{lstlisting}
+conn:put(file_name, file_content)
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+local content = "test"
+conn:put("file1", content)
+\end{lstlisting}
+
+\subsubsection{Datei löschen}
+Mit der Funktion \emph{remove} kann eine Datei gelöscht werden. Ordner können hiermit nicht gelöscht werden.
+\begin{lstlisting}
+conn:remove(file_name)
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+conn:remove("file1")
+\end{lstlisting}
+
+\subsubsection{Verbindung schließen}
+Wenn die Verbindung nicht mehr benötigt wird muss sie mit \emph{close} geschlossen werden.
+\begin{lstlisting}
+conn:close()
+
+-- Beispiel:
+local conn = ftp.connect("127.0.0.1:21", "User1", "1234")
+-- ...
+conn:close()
+\end{lstlisting}
+
+
+\newpage
+\section{Revisionshistorie}	
+\begin{longtblr}[theme=normal]{colspec={l X l}, colsep=2mm,column{1}={leftsep=0pt}, column{Z}={rightsep=0pt}}
+	0.1 & Erstellung & 02.12.2026\\
+\end{longtblr}
+
+\end{document}

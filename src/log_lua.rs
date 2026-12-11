@@ -1,5 +1,5 @@
 
-use mlua::{Lua, Result, Table};
+use mlua::{Lua, Table};
 
 pub fn register(lua: &Lua) -> mlua::Result<()> {
     let log: Table = lua.create_table()?;

@@ -2,10 +2,9 @@ use std::{env, fs};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use tracing_appender::non_blocking::WorkerGuard;
 use anyhow::{anyhow, Result, Context};
 use mlua::{Lua, Table, HookTriggers, VmState};
-use crate::{log_lua, odbc_lua, util_lua, fs_lua, time_lua, cred_lua};
+use crate::{log_lua, odbc_lua, util_lua, fs_lua, time_lua, cred_lua, ftp_lua};
 use crate::config::Config;
 
 pub struct Host {
@@ -28,6 +27,7 @@ impl Host {
         util_lua::register(&lua)?;
         fs_lua::register(&lua)?;
         time_lua::register(&lua)?;
+        ftp_lua::register(&lua)?;
         cred_lua::register(&lua, config.cred.path.clone())?;
 
         // Lua Path erweitern, damit require("foo") auch scripts/foo.lua findet

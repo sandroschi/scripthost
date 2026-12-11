@@ -26,7 +26,7 @@ impl UserData for OdbcConn {
                 .into_lua_err()?;
 
             // Report available columns if sql has * in it
-            tracing::debug!("SQL: {}", sql);
+            //tracing::debug!("SQL: {}", sql);
             if sql.contains("*") {
                 let mut available_columns: Vec<String> = Vec::with_capacity(names.len());
                 names.iter().for_each(|name| { available_columns.push(format!("{}", name)); });

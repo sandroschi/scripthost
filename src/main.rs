@@ -10,7 +10,6 @@ use service_windows::svc;
 #[cfg(target_os = "linux")]
 mod service_linux;
 mod config;
-mod help;
 mod ftp_lua;
 mod log_lua;
 mod cred_lua;
@@ -21,7 +20,7 @@ mod time_lua;
 use service_linux::svc;
 
 use std::sync::{atomic::{AtomicBool, Ordering}, Arc};
-use crate::config::{load_config, Config};
+use crate::config::{load_config};
 use crate::host::Host;
 use crate::logging::init_logging;
 

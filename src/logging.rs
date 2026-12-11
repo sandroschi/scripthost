@@ -1,6 +1,5 @@
 use std::path::PathBuf;
 use anyhow::{Context,Result};
-use toml::Value::String;
 use tracing_appender::non_blocking::WorkerGuard;
 use tracing_subscriber::fmt;
 use tracing_subscriber::layer::SubscriberExt;

@@ -1,14 +1,6 @@
 use std::fmt::Write;
 use chrono::{DateTime, FixedOffset, Local, NaiveDate, NaiveDateTime, NaiveTime, SecondsFormat, Utc};
-use mlua::{Lua, Result, Table, Variadic};
-use std::{fs, io, path::Path};
-use std::fs::File;
-use std::path::PathBuf;
-use std::process::Command;
-use walkdir::WalkDir;
-use zip::{CompressionMethod, ZipWriter};
-use zip::write::SimpleFileOptions;
-
+use mlua::{Lua, Result, Table};
 
 enum Parsed {
     Zoned(DateTime<FixedOffset>), // Eingabe enthielt einen Offset (%z)
@@ -100,6 +92,12 @@ pub fn register(lua: &Lua) -> Result<()> {
                 Ok(out)
             },
         )?,
+    )?;
+
+    // Unix-Timestamp in MiKrosekunden
+    time.set(
+        "now",
+        lua.create_function(|_, ()| Ok(Utc::now().timestamp_micros()))?,
     )?;
 
     lua.globals().set("time", time)?;

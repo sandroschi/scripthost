@@ -1,11 +1,10 @@
-use mlua::{ExternalResult, Lua, Table, UserData, UserDataMethods};
+use mlua::{Lua, Table, UserData, UserDataMethods};
 use std::io::Cursor;
-use odbc_api::ConnectionOptions;
 use suppaftp::{types::FileType, FtpStream};
 
 struct Ftp(Option<FtpStream>);
 
-fn ftp<'a>(this: &'a mut Ftp) -> mlua::Result<&'a mut FtpStream> {
+fn ftp(this: &mut Ftp) -> mlua::Result<&mut FtpStream> {
     this.0.as_mut().ok_or_else(|| mlua::Error::runtime("FTP-Verbindung geschlossen"))
 }
 
@@ -21,7 +20,7 @@ impl UserData for Ftp {
             let buf = ftp(this)?.retr_as_buffer(&name).map_err(mlua::Error::external)?;
             lua.create_string(buf.into_inner()) // Bytes bleiben unverändert
         });
-        m.add_method_mut("put", |_, this, (name, data): (String, mlua::String)| {
+        m.add_method_mut("put", |_, this, (name, data): (String, mlua::LuaString)| {
             let mut rd = Cursor::new(data.as_bytes().to_vec());
             ftp(this)?.put_file(&name, &mut rd).map(|_| ()).map_err(mlua::Error::external)
         });
